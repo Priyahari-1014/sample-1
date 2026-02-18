@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hari Priya – UI/UX Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b1020;
+  --card:#121935;
+  --primary:#6ee7b7;
+  --secondary:#93c5fd;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --border:#1f2a5a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:
+    radial-gradient(700px 400px at 10% -10%, #1f2a64, transparent),
+    radial-gradient(700px 400px at 90% 10%, #0d7660, transparent),
+    var(--bg);
+  color:var(--text);
+}
+
+/* NAV */
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(10px);
+  background:rgba(10,15,40,.6);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-wrap{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--text);
+  margin-left:18px;
+  font-size:14px;
+}
+
+nav a:hover{color:var(--primary);}
+
+.logo{font-weight:700}
+
+/* HERO */
+
+header{
+  max-width:1200px;
+  margin:auto;
+  padding:90px 20px 60px;
+}
+
+.hero h1{font-size:42px;}
+.hero span{
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  margin-top:14px;
+  max-width:650px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+/* LAYOUT */
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px 80px;
+}
+
+.section-title{
+  font-size:26px;
+  margin-bottom:22px;
+}
+
+.block{
+  background:linear-gradient(160deg,#141c42,#0f1533);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:32px;
+  margin-bottom:70px;
+}
+
+/* PROJECTS */
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:26px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:18px;
+  border:1px solid #20296b;
+  overflow:hidden;
+  transition:.35s;
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--primary);
+}
+
+.thumb{
+  position:relative;
+  height:180px;
+  overflow:hidden;
+}
+
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.card:hover img{transform:scale(1.08);}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(10,15,40,.75);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:.35s;
+  text-align:center;
+}
+
+.thumb:hover .overlay{opacity:1;}
+
+.overlay span{
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.overlay a{
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  color:#022c22;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  padding:10px 14px;
+  border-radius:10px;
+}
+
+.card-body{padding:20px;}
+
+.tag{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  background:rgba(147,197,253,.15);
+  color:var(--secondary);
+  margin-bottom:10px;
+}
+
+.card h3{font-size:18px;margin-bottom:8px;}
+
+.card p{
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* SKILLS */
+
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px;
+}
+
+.skill{
+  background:var(--card);
+  border:1px solid #20296b;
+  border-radius:14px;
+  padding:16px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* CONTACT */
+
+.contact-links a{
+  display:inline-block;
+  margin-top:10px;
+  color:var(--primary);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+}
+
+.contact-links a:hover{
+  text-decoration:underline;
+}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:30px 20px;
+  color:var(--muted);
+}
+
+@media(max-width:600px){
+  .hero h1{font-size:30px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <div class="logo">Hari Priya</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero">
+    <h1>Hello, I’m <span>Hari Priya</span></h1>
+    <p>
+      UI/UX designer creating clean, professional and user-friendly digital
+      experiences. I design real-world websites and one mobile application
+      using a proper UX process.
+    </p>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ABOUT -->
+<section class="block" id="about">
+  <h2 class="section-title">About Me</h2>
+  <p style="max-width:800px;line-height:1.8;color:var(--muted)">
+    I focus on clean layouts, accessibility and strong visual hierarchy.
+    My projects include multiple website designs and one mobile app.
+    I follow UX steps such as research, wireframes, UI design and prototyping.
+  </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2 class="section-title">Selected Projects</h2>
+
+<div class="projects">
+
+<div class="card">
+  <div class="thumb">
+    <img src="agri.png">
+    <div class="overlay">
+      <span>🔗</span>
+      <a href="https://www.figma.com/design/Uxt9M6LvfMpSTt7ryA3YUX/Untitled?node-id=1063-1688&t=P7djdMXgaEtMiUQK-1" target="_blank">Open in Figma</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <span class="tag">Website</span>
+    <h3>Agriculture Website</h3>
+    <p>Crop guidance, weather updates and market price tracking.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="thumb">
+    <img src="grocery.png">
+    <div class="overlay">
+      <span>🔗</span>
+      <a href="https://www.figma.com/design/Uxt9M6LvfMpSTt7ryA3YUX/Untitled?node-id=1033-18241&t=P7djdMXgaEtMiUQK-1" target="_blank">Open in Figma</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <span class="tag">Website</span>
+    <h3>Grocery Shopping Website</h3>
+    <p>Fast search, categories and easy re-ordering flow.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="thumb">
+    <img src="duolingo.png">
+    <div class="overlay">
+      <span>🔗</span>
+      <a href="https://www.figma.com/design/Uxt9M6LvfMpSTt7ryA3YUX/Untitled?node-id=1004-588&t=P7djdMXgaEtMiUQK-1" target="_blank">Open in Figma</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <span class="tag">Redesign</span>
+    <h3>Duolingo Website Redesign</h3>
+    <p>Improved onboarding and lesson navigation.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="thumb">
+    <img src="student.png">
+    <div class="overlay">
+      <span>🔗</span>
+      <a href="https://www.figma.com/design/Uxt9M6LvfMpSTt7ryA3YUX/Untitled?node-id=1235-1849&t=P7djdMXgaEtMiUQK-1" target="_blank">Open in Figma</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <span class="tag">Website</span>
+    <h3>Student Management Website</h3>
+    <p>Dashboard, attendance and academic tracking.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="thumb">
+    <img src="charity.png">
+    <div class="overlay">
+      <span>🔗</span>
+      <a href="https://www.figma.com/design/Uxt9M6LvfMpSTt7ryA3YUX/Untitled?node-id=1271-1878&t=P7djdMXgaEtMiUQK-1" target="_blank">Open in Figma</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <span class="tag">Website</span>
+    <h3>Charity & Donation Website</h3>
+    <p>Verified campaigns and impact tracking.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="thumb">
+    <img src="Food delivery app.png">
+    <div class="overlay">
+      <span>🔗</span>
+      <a href="https://www.figma.com/design/Uxt9M6LvfMpSTt7ryA3YUX/Untitled?node-id=628-749&t=P7djdMXgaEtMiUQK-1" target="_blank">Open in Figma</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <span class="tag">Mobile App</span>
+    <h3>Food Delivery App</h3>
+    <p>Restaurant filters and live order tracking.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="block" id="skills">
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills">
+    <div class="skill">UI Design</div>
+    <div class="skill">UX Research</div>
+    <div class="skill">Wireframing</div>
+    <div class="skill">Prototyping</div>
+    <div class="skill">Design Systems</div>
+    <div class="skill">Accessibility</div>
+    <div class="skill">Responsive Design</div>
+    <div class="skill">Figma</div>
+    <div class="skill">HTML & CSS</div>
+    <div class="skill">VS Code</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact">
+  <h2 class="section-title">Contact & Profiles</h2>
+  <p style="color:var(--muted)">Let’s connect and see more of my work.</p>
+
+  <div class="contact-links">
+    <a href="https://github.com/yourusername" target="_blank">GitHub Profile</a><br>
+    <a href="https://www.linkedin.com/in/yourname" target="_blank">LinkedIn Profile</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+© 2026 – Hari Priya | UI/UX Portfolio
+</footer>
+
+</body>
+</html>
